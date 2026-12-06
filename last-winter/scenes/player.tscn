@@ -18,3 +18,9 @@ offset = Vector2(0, -18)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=234134253]
 position = Vector2(0, -7)
 shape = SubResource("CircleShape2D_dqkch")
+
+[node name="MeltTimer" type="Timer" parent="." unique_id=597231807]
+wait_time = 10.0
+autostart = true
+
+[connection signal="timeout" from="MeltTimer" to="." method="_on_melt_timer_timeout"]
