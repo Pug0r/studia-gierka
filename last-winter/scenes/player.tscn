@@ -1,15 +1,26 @@
 [gd_scene format=3 uid="uid://j3t7egoesx89"]
 
 [ext_resource type="Script" uid="uid://blvn6dbvkfvyf" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://cx116ncvjgq6y" path="res://art/ui/attack_range.png" id="2_dqkch"]
 [ext_resource type="Texture2D" uid="uid://ko1raucs7om8" path="res://art/hero/snowman.png" id="2_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://qahoqab4722y" path="res://art/ui/attack_reticle.png" id="4_qlg0r"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dqkch"]
 radius = 8.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tuyoq"]
+radius = 12.0
+
+[sub_resource type="Gradient" id="Gradient_fjrip"]
+colors = PackedColorArray(0.96, 0.97, 1, 1, 0.78, 0.89, 1, 0)
 
 [node name="Player" type="CharacterBody2D" unique_id=802829260]
 collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_g2els")
+
+[node name="AttackRange" type="Sprite2D" parent="." unique_id=30719965]
+texture = ExtResource("2_dqkch")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=671150265]
 texture = ExtResource("2_qhqgy")
@@ -22,5 +33,32 @@ shape = SubResource("CircleShape2D_dqkch")
 [node name="MeltTimer" type="Timer" parent="." unique_id=597231807]
 wait_time = 10.0
 autostart = true
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=1525502717]
+collision_layer = 8
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=2016207261]
+shape = SubResource("CircleShape2D_tuyoq")
+
+[node name="Reticle" type="Sprite2D" parent="AttackArea" unique_id=1088218674]
+texture = ExtResource("4_qlg0r")
+
+[node name="FrostBurst" type="CPUParticles2D" parent="AttackArea" unique_id=1105867392]
+emitting = false
+amount = 16
+lifetime = 0.35
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 30.0
+initial_velocity_max = 70.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_fjrip")
+
+[node name="AttackCooldown" type="Timer" parent="." unique_id=1158156414]
+wait_time = 0.35
+one_shot = true
 
 [connection signal="timeout" from="MeltTimer" to="." method="_on_melt_timer_timeout"]
