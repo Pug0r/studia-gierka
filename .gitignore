@@ -1,0 +1,29 @@
+# --- Godot 4 ---
+# Editor cache and imported-asset cache. Godot regenerates it on its own.
+.godot/
+# Android build template (only if we ever export to Android)
+/*/android/
+# Exported builds: export to builds/, don't commit them
+/builds/
+*.tmp
+
+# Do commit: *.tscn, *.tres, *.gd, *.gd.uid, *.import, project.godot, export_presets.cfg
+# (*.import files store import settings, e.g. "pixel art = no filtering")
+
+# --- OS / editors ---
+.DS_Store
+.vscode/
+.idea/
+
+# --- AI agent files (kept locally, never committed) ---
+# Instructions and design docs written for AI agents
+CLAUDE.md
+AGENTS.md
+.claude/
+GAME_DESIGN.md
+GAME_PLAN.md
+docs/reference/
+# Helper / one-off tools written by AI agents (art generators, scene builders...)
+tools/
+# Step-by-step learning log written by the agent for the student
+project-log/

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://j3t7egoesx89"]
+
+[ext_resource type="Script" uid="uid://blvn6dbvkfvyf" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://ko1raucs7om8" path="res://art/hero/snowman.png" id="2_qhqgy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dqkch"]
+radius = 8.0
+
+[node name="Player" type="CharacterBody2D" unique_id=802829260]
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_g2els")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=671150265]
+texture = ExtResource("2_qhqgy")
+offset = Vector2(0, -18)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=234134253]
+position = Vector2(0, -7)
+shape = SubResource("CircleShape2D_dqkch")
